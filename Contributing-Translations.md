@@ -4,7 +4,7 @@ The Eucalyptus Management Console uses the standard [gettext](http://en.wikipedi
 
 1. Review the locales listed at https://github.com/eucalyptus/eucaconsole/tree/develop/eucaconsole/locale .  If your locale isn't listed, [submit a Jira ticket](https://eucalyptus.atlassian.net/) to add a new locale.
 2. Navigate to the locale's **eucaconsole.po** file you wish to add translations for.  e.g. to contribute to the Italian translation, go to https://github.com/eucalyptus/eucaconsole/blob/develop/eucaconsole/locale/it/LC_MESSAGES/eucaconsole.po
-3. Click the "Edit" button and add your translation for each string by filling in the **msgstr** placeholders in the .po file.
+3. Click the "Edit" button and add your translation by filling in the **msgstr** placeholders in the .po file.
 4. Save your changes by clicking the "Commit changes" button.  A pull request will be opened, and the console team will compile the .po files into .mo files to complete the process.
 
 ### To contribute and test a translation…
