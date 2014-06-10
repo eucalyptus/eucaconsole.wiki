@@ -1,4 +1,4 @@
-# Eucalyptus Management Console Wiki
+# Eucalyptus Management Console
 
 ## Contributing
 
