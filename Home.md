@@ -1,5 +1,9 @@
 # Eucalyptus Management Console
 
+## Configuration
+
+[Config settings](https://github.com/eucalyptus/eucaconsole/wiki/Configuration)
+
 ## Contributing
 
 [Contributing Translations](https://github.com/eucalyptus/eucaconsole/wiki/Contributing-Translations)
