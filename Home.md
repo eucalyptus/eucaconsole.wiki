@@ -3,6 +3,7 @@
 ## Configuration
 
 [Config settings](https://github.com/eucalyptus/eucaconsole/wiki/Configuration)
+[Configuring Memcached](https://github.com/eucalyptus/eucaconsole/wiki/memcached)
 
 ## Contributing
 
