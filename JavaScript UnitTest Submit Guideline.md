@@ -29,7 +29,7 @@ The command above will trigger Jasmine unit-test and keep the test running in th
 
 `:set backupcopy=yes`
 
-to allow the update of the JavaScript files to be detected. Without this setting, `Karma` thinks the file has been deleted on each file edit.
+to allow the update of the JavaScript files to be detected. Without this setting, `Karma` thinks the file has been deleted on each file edit, thus ends up removing the unit-test related to the edited file.
 
 ### Run Karma in Single Run Mode
 
