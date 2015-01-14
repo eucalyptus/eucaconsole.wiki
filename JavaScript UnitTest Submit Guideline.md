@@ -53,6 +53,10 @@ The Jasmine Spec files contains the implementation of the JavaScript unit-test w
 
 `spec_launchconfig_wizard.js`
 
+, which maps to Angular module,
+
+`launchconfig_wizard.js`
+
 ### karma.conf.js
 
 In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, and template files must be all listed in the Karma's configuration file,
