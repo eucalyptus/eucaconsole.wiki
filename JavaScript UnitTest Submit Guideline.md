@@ -93,8 +93,6 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ### SpyOn and toHaveBeenCalled()
 
-### Angular Mock
-
 ### setFixtures() - Template Loading
 
 ### Angular $watch test
