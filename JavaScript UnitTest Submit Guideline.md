@@ -67,14 +67,26 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ## How to Write Jasmine Unit-test
 
-### Basic Test Setup
+### Basic Test Setup with Angular Mock
 
     describe("SecurityGroupRules", function() {
-         describe("Initial Values Test", function() {
-             it("Initial value of isRuleNotComplete is true", function() {
-                expect(scope.isRuleNotComplete).toBeTruthy();
-             });
-         });
+
+        beforeEach(angular.mock.module('SecurityGroupRules'));
+        var scope, httpBackend, ctrl;
+        // Inject the $controller and $rootScope services in the beforeEach block
+        beforeEach(angular.mock.inject(function($rootScope, $httpBackend, $controller) {
+            scope = $rootScope.$new();
+            httpBackend = $httpBackend;
+            ctrl = $controller('SecurityGroupRulesCtrl', {
+                $scope: scope
+            });
+        }));
+
+        describe("Initial Values Test", function() {
+            it("Initial value of isRuleNotComplete is true", function() {
+               expect(scope.isRuleNotComplete).toBeTruthy();
+            });
+        });
     });
 
 
