@@ -69,6 +69,16 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ### Basic
 
+    describe("SecurityGroupRules", function() {
+         describe("Initial Values Test", function() {
+             it("Initial value of isRuleNotComplete is true", function() {
+                expect(scope.isRuleNotComplete).toBeTruthy();
+             });
+         });
+    });
+
+
+
 ### SpyOn and toHaveBeenCalled()
 
 ### Angular Mock
