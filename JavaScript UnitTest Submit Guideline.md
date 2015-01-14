@@ -170,10 +170,10 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ### Angular $on test 
 
-        it("Shouldn't update securityGroupVPC when updateVPC is called and vpc value is undefined", function() {
+        it("Should update securityGroupVPC when updateVPC is called", function() {
             scope.setWatchers();
-            scope.$broadcast('updateVPC', undefined);
-            expect(scope.securityGroupVPC).toEqual('None');
+            scope.$broadcast('updateVPC', 'vpc-12345678');
+            expect(scope.securityGroupVPC).toEqual('vpc-12345678');
         });
 
 ### Angualr $broadcast test
@@ -187,4 +187,3 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
             scope.$apply();
             expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
         });
-
