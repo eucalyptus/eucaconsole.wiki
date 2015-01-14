@@ -67,7 +67,7 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ## How to Write Jasmine Unit-test
 
-### Basic
+### Basic Test Setup
 
     describe("SecurityGroupRules", function() {
          describe("Initial Values Test", function() {
