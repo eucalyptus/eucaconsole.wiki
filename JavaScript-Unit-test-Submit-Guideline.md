@@ -1,7 +1,7 @@
 ## Setup
 
 ### Install npm
-Install npm, a package manager for JavaScript, if missing.
+Install `npm`, a package manager for JavaScript, if missing.
 
 On CentOS, run 
 
@@ -14,3 +14,19 @@ At the project's home directory `./eucaconsole`, run
 `npm install`
 
 to install npm packages listed in the file `package.json`.
+
+The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to construct the JavaScript Unit-test environment on your machine.
+
+## Run Unit-test
+
+### Run Karma
+
+`grunt karma`
+
+The command above will trigger Jasmine unit-test and keep the test running in the background. When it detects that one of the JavaScript files listed in the `karma.conf.js` has been updated, it will trigger the unit-test automatically.
+
+### Run Karma in Single Run Mode
+
+`grunt karma:continuous`
+
+Unlike the `grunt karma` command, it runs the unit-test only once and exits after. It is also known as `Continuous Integration` mode used by Travis CI. 
