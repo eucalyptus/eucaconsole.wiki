@@ -17,13 +17,15 @@ to install npm packages listed in the file `package.json`.
 
 The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to construct the JavaScript Unit-test environment on your machine.
 
+---
+
 ## Run Unit-test
 
 ### Run Karma
 
 `grunt karma`
 
-The command above will trigger Jasmine unit-test and keep the test running in the background. When it detects that one of the JavaScript files listed in the `karma.conf.js` has been updated, it will trigger the unit-test automatically.**
+The command above will trigger `Jasmine` unit-test and keep the test running in the background. When it detects that one of the JavaScript files listed in the `karma.conf.js` has been updated, it will trigger the unit-test automatically.**
 
 * **On `vim` editor, you will need to set the option 
 
@@ -35,4 +37,26 @@ to allow the update of the JavaScript files to be detected. Without this setting
 
 `grunt karma:continuous`
 
-Unlike the `grunt karma` command, it runs the unit-test only once and exits after. It is also known as `Continuous Integration` mode used by Travis CI. 
+Unlike the `grunt karma` command, it runs the unit-test only once and exits after. It is also known as `Continuous Integration` mode used by `Travis CI`. 
+
+---
+
+## Jasmine Spec Files
+
+### Directory 
+
+The directory for Jasmine Spec files is located at
+
+`./eucaconsole/static/js/jasmine-spec`
+
+The Jasmine Spec files contains the implementation of the JavaScript unit-test where each Jasmine Spec file is mapped to the Angular module used in this project, for instance,
+
+`spec_launchconfig_wizard.js`
+
+### karma.conf.js
+
+In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, and template files must be all listed in the Karma's configuration file,
+
+`karma.conf.js`
+
+
