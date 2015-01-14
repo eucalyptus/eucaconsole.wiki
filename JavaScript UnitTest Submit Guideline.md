@@ -3,7 +3,7 @@
 ### Install npm
 Install `npm`, a package manager for JavaScript, if missing.
 
-On CentOS, run 
+On `CentOS`, run 
 
 `yum install -y npm`
 
