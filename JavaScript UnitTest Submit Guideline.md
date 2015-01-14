@@ -176,7 +176,7 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
             expect(scope.securityGroupVPC).toEqual('None');
         });
 
-### Angualr $broadcase test
+### Angualr $broadcast test
 
         it("Should broadcast updateVPC when securityGroupVPC is updated", function() {
             spyOn(scope, '$broadcast');
