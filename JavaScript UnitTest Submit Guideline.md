@@ -23,9 +23,9 @@ The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to co
 
 `grunt karma`
 
-The command above will trigger Jasmine unit-test and keep the test running in the background. When it detects that one of the JavaScript files listed in the `karma.conf.js` has been updated, it will trigger the unit-test automatically.*
+The command above will trigger Jasmine unit-test and keep the test running in the background. When it detects that one of the JavaScript files listed in the `karma.conf.js` has been updated, it will trigger the unit-test automatically.**
 
-* On `vim` editor, you will need to set the option 
+* **On `vim` editor, you will need to set the option 
 
 `:set backupcopy=yes`
 
