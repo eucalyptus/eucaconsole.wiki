@@ -49,11 +49,11 @@ The directory for Jasmine Spec files is located at
 
 `./eucaconsole/static/js/jasmine-spec`
 
-The Jasmine Spec files contains the implementation of the JavaScript unit-test where each Jasmine Spec file is mapped to the Angular module used in this project, for instance,
+The Jasmine Spec files contains the implementation of the JavaScript unit-test where each Jasmine Spec file is mapped to the Angular module used in this project, for instance, the unit-test
 
 `spec_launchconfig_wizard.js`
 
-, which maps to Angular module,
+maps to Angular module,
 
 `launchconfig_wizard.js`
 
