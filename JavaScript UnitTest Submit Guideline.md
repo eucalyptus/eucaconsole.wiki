@@ -63,4 +63,18 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 `karma.conf.js`
 
+---
 
+## How to Write Jasmine Unit-test
+
+### Basic
+
+### SpyOn and toHaveBeenCalled()
+
+### Angular Mock
+
+### setFixtures() - Template Loading
+
+### Angular $watch test
+
+### Angular $broadcast test 
