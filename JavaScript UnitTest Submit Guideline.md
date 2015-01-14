@@ -53,7 +53,7 @@ The Jasmine Spec files contains the implementation of the JavaScript unit-test w
 
 `spec_launchconfig_wizard.js`
 
-maps to Angular module,
+maps to the Angular module,
 
 `launchconfig_wizard.js`
 
