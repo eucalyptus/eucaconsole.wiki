@@ -65,7 +65,7 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ---
 
-## How to Write Jasmine Unit-test
+## How to Write Jasmine Unit-test for Angular Module
 
 ### Basic Test Setup with Angular Mock
 
