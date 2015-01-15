@@ -1,4 +1,4 @@
-## Setup
+# Setup Unit-test Environment
 
 ### Install npm
 Install `npm`, a package manager for JavaScript, if missing.
@@ -19,7 +19,7 @@ The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to co
 
 ---
 
-## Run Unit-test
+# Run Unit-test
 
 ### Run Karma
 
@@ -41,9 +41,9 @@ Unlike the `grunt karma` command, it runs the unit-test only once and exits afte
 
 ---
 
-## Jasmine Spec Files
+# Jasmine Specs
 
-### Directory 
+### Directory and Spec Files
 
 The directory for Jasmine Spec files is located at
 
@@ -65,7 +65,7 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ---
 
-## How to Write Jasmine Unit-test for Angular Module
+# How to Write Jasmine Unit-test for Angular Module
 
 ### Basic Test Setup with Angular Mock
 
