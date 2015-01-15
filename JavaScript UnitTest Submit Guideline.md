@@ -171,7 +171,7 @@ _Jasmine Unit-test:_
         });
     });
 
-In some cases, when a function contains calls that interact with some elements on the template, then you will have to load the template that it is expecting in order to allow the function call to be executed without error. The function `cleanupSelections` below contains multiple jQuery calls for grabbing select elements.
+In some cases, when a function contains calls that interact with some elements on the template, then you will have to load the template that it is expecting in order to allow the function call to be executed without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
 
 _Angular Module:_
 
