@@ -291,7 +291,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$on` test 
 
-In some Angular modules, we have $on() setup to detect any broadcast signal from other Angular modules. When setting up the unit-test for this setup, you could directly trigger the expecting broadcast signal by using `$broadcast()` call as seen below.
+In some Angular modules, we have `$on()` setup to detect any broadcast signal from other Angular modules. When setting up the unit-test for this setup, you could directly trigger the expecting broadcast signal by using `$broadcast()` call as seen below.
 
 _Angular Module:_
 
