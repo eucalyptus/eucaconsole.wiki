@@ -33,9 +33,9 @@ The command above will trigger `Jasmine` unit-test and keep the test running in 
 
 to allow the update of the JavaScript files to be detected. Without this setting, `Karma` thinks the JavaScript file has been deleted on each file edit, which results in refusing to run the section of the unit-test related to the edited file.
 
-### Run `karma:continuous` - Single Run Mode
+### Run `karma:ci` - Single Run Mode
 
-`grunt karma:continuous`
+`grunt karma:ci`
 
 Unlike the `grunt karma` command, it runs the unit-test only once and exits after. It is also known as `Continuous Integration` mode used by `Travis CI`. 
 
