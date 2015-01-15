@@ -67,18 +67,20 @@ In order for `karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 # How to Write Jasmine Unit-test for Angular Module
 
-### Basic Test Setup with Angular Mock
+### Basic Jasmine Unit-test Setup
 
-A minimal setup for writing a unit-test for Angular module using Jasmine framework would require setting Angular mock module in `beforeEach()` call as seen below. The function `beforeEach()` will be called before each unit-test function `it()` gets executed.
+A simple Jasmine unit-test setup consists of `describe()` and `it()` blocks:  
 
-A simple Jasmine unit-test call would consist of  
-
-    it("<literal description of test>", function() {
-        // test procedure comes here
-        expect(<value>).MATCHER();
+    describe("<test category>", function() {
+        it("<literal description of test>", function() {
+            // test procedure comes here
+            expect(<value>).MATCHER();
+        });
     });
 
 The list of the Jasmine native matchers can be found in [Jasmine 2.0 Documentation](http://jasmine.github.io/2.0/introduction.html)
+
+### `karma.conf.js`
 
 _Angular Module:_
 
@@ -101,6 +103,10 @@ _karma.conf.js:_
         'static/js/widgets/securitygroup_rules.js',
         ...
     ]
+
+### Angular Mock
+
+A minimal setup for writing a unit-test for Angular module using Jasmine framework would require setting Angular mock module in `beforeEach()` call as seen below. The function `beforeEach()` will be called before each unit-test function `it()` gets executed.
 
 _Jasmine Unit-test:_
 
