@@ -13,3 +13,7 @@
 ## External Dependencies
 
 [koenpunt/option_adding chosen widget](https://github.com/eucalyptus/eucaconsole/wiki/Chosen-Widget)
+
+## JavaScript Unit-test
+
+[JavaScript UnitTest Submit Guideline](https://github.com/eucalyptus/eucaconsole/wiki/JavaScript-UnitTest-Submit-Guideline)
