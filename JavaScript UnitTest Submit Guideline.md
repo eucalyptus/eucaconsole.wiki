@@ -91,9 +91,9 @@ _Angular Module:_
             ... 
         }); 
 
-When testing the `SecurityGroupRules` module above, be sure that all the dependencies modules, `('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])` are listed in `karma.conf.js` file.
+When testing the Angular module `SecurityGroupRules` above, be sure that all the dependencies modules, `('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])` are listed in `karma.conf.js` file.
 
-If the test requires the template to be loaded as well, then the template also needs to be included on the list, which will be discussed in the below template section.
+If the test requires a template to be loaded, then the template also needs to be included in the list.
 
 _karma.conf.js:_
 
@@ -106,9 +106,9 @@ _karma.conf.js:_
         ...
     ]
 
-### Angular Mock
+### Angular Mock and `beforeEach()`
 
-A minimal setup for writing a unit-test for Angular module using Jasmine framework would require setting Angular mock module in `beforeEach()` call as seen below. The function `beforeEach()` will be called before each unit-test function `it()` gets executed.
+See below Jasmine unit-test sample code for setting up Angular mock module in `beforeEach()`. The function `beforeEach()` will be called before each function `it()` is run within `describe()`.
 
 _Jasmine Unit-test:_
 
@@ -133,7 +133,7 @@ _Jasmine Unit-test:_
 
 ### `spyOn()` and `toHaveBeenCalled()`
 
-The function `resetValues()` below contains another function call `cleanupSelections()` within. If you want to write a unit-test to ensure that the function `cleanupSelections()` gets called whenever `resetValues()` is called, `spyOn()` and `toHaveBeenCalled()` pair can be used as below.
+Notice the Angular function `resetValues()` below contains a function call `cleanupSelections()`. If you want to write a unit-test to ensure that the function `cleanupSelections()` gets executed whenever `resetValues()` is invoked, Jasmine's `spyOn()` and `toHaveBeenCalled()` can be used as below:
 
 _Angular Module:_
 
@@ -156,11 +156,11 @@ _Jasmine Unit-test:_
 
 ### `setFixtures()` - Template Loading
 
-The unit-test can be also used to prevent some critical elements on the template from being altered without consideration.
+Not only ensuring function procedures, unit-test can also be used to prevent critical elements on a template from being altered.
 
-The `beforeEach()` block below shows how to load a template before running the unit-test. The template `securitygroup_rules.pt` will be loaded onto `PhantomJS`'s environment so that a function call such as `$('#inbound-rules-tab')` can be called to grab the static element of the template.
+The `beforeEach()` block below shows how to load a template before running unit-test. The template `securitygroup_rules.pt` will be loaded onto `PhantomJS`'s environment so that a `jQuery` call, such as `$('#inbound-rules-tab')`, can be called to grab the static element on the template.
 
-The `template.replace()` lines are needed to disable the template's `<script src=""></script`> and `<link></link>` elements. When a template is loaded onto `PhantomJS`, `PhantomJS` tries to further load other JS or CSS files appeared on those elements, which can be troublesome if their locations are not properly provided in the template -- for instance, some paths to those listed files in the template were specified using dynamic path, in which case `PhantomJS` results in error. Thus, a workaround was to disable such elements on the template and to load the dependencies directly using the karma configuration.
+The `template.replace()` lines are needed to disable the template's `<script src=""></script`> and `<link></link>` elements. When the template is loaded onto `PhantomJS`, `PhantomJS` tries to continue loading other JS or CSS files appeared on the template. The loading of such files becomes an issue if their locations are not properly provided in the template -- for instance, the files contain dynamic paths, then `PhantomJS` results in error since it will not be able to locate the files. A workaround for this issue is to disable `<script>` and `<link>` elements on the template and, instead, load such files directly using the karma configuration list `karma.conf.js`.
 
 _Jasmine Unit-test:_
 
