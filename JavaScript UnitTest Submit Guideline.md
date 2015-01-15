@@ -69,6 +69,41 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ### Basic Test Setup with Angular Mock
 
+A minimal setup for writing a unit-test for Angular module using Jasmine framework would require setting Angular mock module in `beforeEach()` call as seen below. The function `beforeEach()` will be called before each unit-test function `it()` gets executed.
+
+A simple Jasmine unit-test call would consist of  
+
+    it("<literal description of this unit-test>", function() {
+        //test procedure comes here
+        expect(<value>).VERIFIER();
+    });
+
+The list of the expected value VERIFIER can be found in Jasmine's homepage, <jasmine's homepage here>.
+
+Angular Module:
+
+    angular.module('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])
+        .controller('SecurityGroupRulesCtrl', function ($scope, $http, $timeout, eucaUnescapeJson) {
+            ... 
+            $scope.isRuleNotComplete = true;
+            ... 
+        }); 
+
+For the `SecurityGroupRules` module above, be sure that all the dependencies modules -- of course, also the test module itself -- are also provided in `karma.conf.js` file. If the test requires the template to be loaded as well, then the template will also need to be provided on the list, which will be discussed below.
+
+`karma.conf.js`
+
+    files: [
+        ... 
+        'templates/panels/*.pt',
+        'static/js/pages/custom_filters.js',
+        'static/js/pages/eucaconsole_utils.js',
+        'static/js/widgets/securitygroup_rules.js',
+        ...
+    ]
+
+Jasmine Unit-test:
+
     describe("SecurityGroupRules", function() {
 
         beforeEach(angular.mock.module('SecurityGroupRules'));
@@ -88,8 +123,19 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
         });
     });
 
-
 ### SpyOn and toHaveBeenCalled()
+
+The function resetValues() below contains another function call cleanupSelections() within. If you want to write a unit-test to ensure that the function cleanupSelections() gets called whenever resetValues() is called, SpyOn() and toHaveBeenCalled() pair can be used as below.
+
+Angular Module:
+
+    $scope.resetValues = function () {
+        ...
+        $scope.cleanupSelections();
+        $scope.adjustIPProtocolOptions();
+    };
+
+Jasmine Unit-test:
 
     describe("Function resetValues() Test", function() {
 
@@ -101,6 +147,14 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
     });
 
 ### setFixtures() - Template Loading
+
+The unit-test can be also used to prevent some critical elements on the template from being altered without consideration.
+
+The beforeEach() block below shows how to load a template before running the unit-test. The template `securitygroup_rules.pt` will be loaded onto PhantomJS's environment so that a function call such as `$('#inbound-rules-tab')` can be called to grab the static element of the template.
+
+The `template.replace()` lines are needed to disable the template's <script src=""></script> and <link></link> elements. When a template is loaded onto PhantomJS, PhantomJS tries to further load other JS or CSS files appeared on those elements, which can be troublesome if their locations are not properly provided in the template -- for instance, some paths to those listed files in the template were specified using dynamic path, in which case PhantomJS results in error. Thus, a workaround was to disable such elements on the template and to load the dependencies directly using the karma configuration.
+
+Jasmine Unit-test:
 
     beforeEach(function() {
         var template = window.__html__['templates/panels/securitygroup_rules.pt'];
@@ -117,7 +171,36 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
         });
     });
 
+In some cases, when a function contains calls that interact with some elements on the template, then you will have to load the template that it is expecting in order to allow the function call to be executed without error. The function `cleanupSelections` below contains multiple Jquery calls for grabbing select elements.
+
+    $scope.cleanupSelections = function () {
+        $timeout( function(){
+            if( $('#ip-protocol-select').children('option').first().html() == '' ){
+                $('#ip-protocol-select').children('option').first().remove();
+            }
+            if( $('#groupname-select').children('option').first().html() == '' ){
+                $('#groupname-select').children('option').first().remove();
+            }
+        }, 500);
+    };
+
 ### setFixtures() - Direct HTML 
+
+In some situation, the static elements provided by the templete will be not satify the needed condition for the function. For instance, the function getInstanceVPCName() below expects the select element `vpc_network` to be populated with options. In real running applicaiton condition, the options will be populated by async calls on load. How to mock such AJAX call is described below, however, if your intention is to limit the scope of testing for this specific funciton only, then you could work around the process of populating the options via AJAX call by directly providing HTML contents that simulate the populated selection element as seen in the setFixtures() call below.
+
+Angular Module:
+
+     $scope.getInstanceVPCName = function (vpcID) {
+         ...
+         var vpcOptions = $('#vpc_network').find('option');
+         vpcOptions.each(function() {
+             if (this.value == vpcID) {
+                 $scope.instanceVPCName = this.text;
+             }  
+         });
+     }
+
+Jasmine Unit-test:
 
     beforeEach(function() {
         setFixtures('<select id="vpc_network">\
@@ -127,6 +210,25 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
     });
 
 ### Mock HTTP Backend
+
+When writing unit-test for Angular modules, often it is necessary that the backend server to be simulated to allow certain function calls to complete or retreive needed data. In such cases, Angular's `$httpBackend` module can be used to simulate the response from the backend server.
+
+Angular Module:
+
+        $scope.getAllSecurityGroups = function (vpc) {
+            var csrf_token = $('#csrf_token').val();
+            var data = "csrf_token=" + csrf_token + "&vpc_id=" + vpc;
+            $http({
+                method:'POST', url:$scope.securityGroupJsonEndpoint, data:data,
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'}
+            }).success(function(oData) {
+                var results = oData ? oData.results : [];
+                $scope.securityGroupCollection = results;
+            });
+            ...
+        }
+
+Jasmine Unit-test:
 
     describe("Function getAllSecurityGroups Test", function() {
 
@@ -160,30 +262,65 @@ In order for `Karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 ### Angular $watch test
 
-        it("Should call getAllSecurityGroupVPC when securityGroupVPC is updated", function() {
-            spyOn(scope, 'getAllSecurityGroups');
-            scope.setWatchers();
-            scope.securityGroupVPC = "vpc-12345678";
-            scope.$apply();
-            expect(scope.getAllSecurityGroups).toHaveBeenCalledWith('vpc-12345678');
+Angular's $watch() is frequently used to trigger events when a variable is updated. If you want to create a condtion to trigger the $watch() setup to react, you could use $apply() call to have the update to be detected by Angualr module.
+
+Angular Module:
+
+    $scope.setWatchers = function () {
+        $scope.$watch('securityGroupVPC', function() {
+            $scope.getAllSecurityGroups($scope.securityGroupVPC);
         });
+    };
+
+Jasmine Unit-test:
+
+    it("Should call getAllSecurityGroupVPC when securityGroupVPC is updated", function() {
+        spyOn(scope, 'getAllSecurityGroups');
+        scope.setWatchers();
+        scope.securityGroupVPC = "vpc-12345678";
+        scope.$apply();
+        expect(scope.getAllSecurityGroups).toHaveBeenCalledWith('vpc-12345678');
+    });
 
 ### Angular $on test 
 
-        it("Should update securityGroupVPC when updateVPC is called", function() {
-            scope.setWatchers();
-            scope.$broadcast('updateVPC', 'vpc-12345678');
-            expect(scope.securityGroupVPC).toEqual('vpc-12345678');
-        });
+In some Angular modules, we have $on() setup to detect any broadcast signal from other Angular modules. When setting up the unit-test for this setup, you could directly trigger the expecting broadcast signal by using $broadcast() call as seen below.
 
-### Angualr $broadcast test
+Angular Module:
 
-        it("Should broadcast updateVPC when securityGroupVPC is updated", function() {
-            spyOn(scope, '$broadcast');
-            scope.securityGroupJsonEndpoint = "securitygroup_json";
-            scope.instanceVPC = vpc;
-            scope.setWatcher();
-            scope.securityGroupVPC = vpc;
-            scope.$apply();
-            expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
+    $scope.setWatchers = function () {
+        $scope.$on('updateVPC', function($event, vpc) {
+            ...
+            $scope.securityGroupVPC = vpc;
         });
+    };
+
+Jasmine Unit-test:
+
+    it("Should update securityGroupVPC when updateVPC is called", function() {
+        scope.setWatchers();
+        scope.$broadcast('updateVPC', 'vpc-12345678');
+        expect(scope.securityGroupVPC).toEqual('vpc-12345678');
+    });
+
+### Angular $broadcast test
+
+Paired with $on(), you would also want to setup the unit-test for ensuring the condition for the corresponding broadcast signal is made. If you want to check if the $broadcast() call is triggered correctly, you could use SpyOn() and toHaveBeenCalledWith() setup on the $broadcast() call with the proper signal signatures as seen below.
+
+Angular Module:
+
+    $scope.setWatcher = function () {
+        $scope.$watch('securityGroupVPC', function () {
+            $scope.$broadcast('updateVPC', $scope.securityGroupVPC);
+        });
+    };
+
+Jasmine Unit-test:
+
+    it("Should broadcast updateVPC when securityGroupVPC is updated", function() {
+        spyOn(scope, '$broadcast');
+        scope.setWatcher();
+        scope.securityGroupVPC = 'vpc-12345678';
+        scope.$apply();
+        expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
+    });
