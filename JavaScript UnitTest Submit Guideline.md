@@ -283,7 +283,7 @@ Also notice how `setFixtures()` is used in `beforeEach()` to prepare for the `jQ
 
 ### Angular `$watch` test
 
-`$watch()` is one of the most frequently used functions in Angular, which is to trigger events when the watched object is updated. When you need `$watch()` function to react in unit-test, you could call `$apply()` to have the latest updates to be detected by Angular module.
+`$watch()` is one of the most frequently used functions in Angular, which triggers events when it detects update in the watched object. When you need `$watch()` function to react in unit-test, you could call `$apply()` to have the latest update to be detected by the Angular module.
 
 _Angular Module:_
 
