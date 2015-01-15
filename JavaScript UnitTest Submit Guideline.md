@@ -211,6 +211,11 @@ _Jasmine Unit-test:_
             </select>');
     });
 
+    it("Should update instanceVPCName when getInstanceVPCName is called", function() {
+        scope.getInstanceVPCName('vpc-12345678');
+        expect(scope.instanceVPCName).toEqual('VPC-01');
+    });
+
 ### Mock HTTP Backend
 
 When writing unit-test for Angular modules, often it is necessary that the backend server to be simulated to allow certain function calls to complete or retrieve needed data. In such cases, Angular's `$httpBackend` module can be used to simulate the response from the backend server.
