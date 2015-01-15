@@ -82,6 +82,16 @@ _karma.conf.js:_
         ...
     ]
 
+**Angular missing module error**
+
+When seeing a lengthy, jumbled error message as below, it is likely the issue with missing Angular modules on `karma.conf.js`:
+
+    Error: [$injector:modulerr] http://errors.angularjs.org/1.2.26/$injector/modulerr?p0=BucketContentsPage&p1=Error%3A%20%5B%24injector%3Amodulerr%5D%20http%3A%2F%2Ferrors.angularjs.org%2F1.2.26%
+    ...
+        at /root/seeds/eucaconsole/eucaconsole/static/js/thirdparty/angular/angular.min.js:34
+        at r (/root/seeds/eucaconsole/eucaconsole/static/js/thirdparty/angular/angular.min.js:7)
+    ...
+
 ---
 
 # How to Write Jasmine Unit-test for Angular Module
