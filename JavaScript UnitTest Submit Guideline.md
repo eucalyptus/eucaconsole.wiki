@@ -59,9 +59,7 @@ maps to the Angular module,
 
 ### karma.conf.js
 
-In order for `karma` to run the Jasmine Spec files, the Spec, Angular module, and template files must be all listed in the `karma`'s configuration file,
-
-`karma.conf.js`
+In order for `karma` to run the Jasmine Spec files, the Spec, Angular module, and template files must be all listed in the `karma`'s configuration file `karma.conf.js`.
 
 _Angular Module:_
 
