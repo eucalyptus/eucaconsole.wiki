@@ -63,25 +63,6 @@ In order for `karma` to run the Jasmine Spec files, the Spec, Angular module, an
 
 `karma.conf.js`
 
----
-
-# How to Write Jasmine Unit-test for Angular Module
-
-### Basic Jasmine Unit-test Setup
-
-A simple Jasmine unit-test setup consists of `describe()` and `it()` blocks:  
-
-    describe("<test category>", function() {
-        it("<literal description of test>", function() {
-            // test procedure comes here
-            expect(<value>).MATCHER();
-        });
-    });
-
-The list of the Jasmine native matchers can be found in [Jasmine 2.0 Documentation](http://jasmine.github.io/2.0/introduction.html)
-
-### `karma.conf.js`
-
 _Angular Module:_
 
     angular.module('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])
@@ -105,6 +86,23 @@ _karma.conf.js:_
         'static/js/widgets/securitygroup_rules.js',
         ...
     ]
+
+---
+
+# How to Write Jasmine Unit-test for Angular Module
+
+### Basic Jasmine Unit-test Setup
+
+A simple Jasmine unit-test setup consists of `describe()` and `it()` blocks:  
+
+    describe("<test category>", function() {
+        it("<literal description of test>", function() {
+            // test procedure comes here
+            expect(<value>).MATCHER();
+        });
+    });
+
+The list of the Jasmine native matchers can be found in [Jasmine 2.0 Documentation](http://jasmine.github.io/2.0/introduction.html)
 
 ### Angular Mock and `beforeEach()`
 
