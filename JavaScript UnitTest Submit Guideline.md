@@ -255,9 +255,9 @@ _Jasmine Unit-test:_
 
         beforeEach(function() {
             setFixtures('<input id="csrf_token" name="csrf_token" type="hidden" value="2a06f17d6872143ed806a695caa5e5701a127ade">');
-            scope.jsonEndpoint  = "securitygroup_json";
+            var jsonEndpoint  = "securitygroup_json";
             var data = 'csrf_token=2a06f17d6872143ed806a695caa5e5701a127ade&vpc_id=' + vpc 
-            httpBackend.expect('POST', scope.jsonEndpoint, data)
+            httpBackend.expect('POST', jsonEndpoint, data)
                 .respond(200, {
                     "success": true,
                     "results": ["SSH", "HTTP", "HTTPS"]
@@ -278,6 +278,12 @@ _Jasmine Unit-test:_
             expect(scope.securityGroupCollection[2]).toEqual('HTTPS');
         });
     });
+
+Also notice how `setFixtures()` is used in `beforeEach()` to prepare for the `jQuery` call
+
+    var csrf_token = $('#csrf_token').val();
+
+in the function `getAllSecurityGroups`.
 
 ### Angular `$watch` test
 
