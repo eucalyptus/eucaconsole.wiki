@@ -277,7 +277,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$watch` test
 
-`$watch()` is one of the most frequently used function in Angulat, which is to trigger events when the watched object is updated. When you need `$watch()` function to react in unit-test, you could call `$apply()` to have the latest updates to be detected by Angular module.
+`$watch()` is one of the most frequently used functions in Angular, which is to trigger events when the watched object is updated. When you need `$watch()` function to react in unit-test, you could call `$apply()` to have the latest updates to be detected by Angular module.
 
 _Angular Module:_
 
