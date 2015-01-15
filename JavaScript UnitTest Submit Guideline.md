@@ -160,8 +160,6 @@ Not only ensuring function procedures, unit-test can also be used to prevent cri
 
 The `beforeEach()` block below shows how to load a template before running unit-test. The template `securitygroup_rules.pt` will be loaded onto `PhantomJS`'s environment so that a `jQuery` call, such as `$('#inbound-rules-tab')`, can be called to grab the static element on the template.
 
-The `template.replace()` lines are needed to disable the template's `<script src=""></script`> and `<link></link>` elements. When the template is loaded onto `PhantomJS`, `PhantomJS` tries to continue loading other JS or CSS files appeared on the template. The loading of such files becomes an issue if their locations are not properly provided in the template -- for instance, the files contain dynamic paths, then `PhantomJS` results in error since it will not be able to locate the files. A workaround for this issue is to disable `<script>` and `<link>` elements on the template and, instead, load such files directly using the karma configuration list `karma.conf.js`.
-
 _Jasmine Unit-test:_
 
     beforeEach(function() {
@@ -179,7 +177,9 @@ _Jasmine Unit-test:_
         });
     });
 
-In some cases, when a function contains calls that interact with some elements on the template, then you will have to load the template that it is expecting in order to allow the function call to be executed without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
+Notice above that the `template.replace()` calls alter the template's elements to disable `<script src=""></script`> and `<link></link>`. When the template is loaded onto `PhantomJS`, `PhantomJS` tries to continue loading other JS or CSS files appeared on the template. The loading of such files becomes an issue if their locations are not properly provided in the template -- for instance, the files contain dynamic paths, then `PhantomJS` results in error since it will not be able to locate the files. A workaround for this issue is to disable `<script>` and `<link>` elements on the template and, instead, load such files directly using the karma configuration list `karma.conf.js`.
+
+In some cases, when a function contains calls that interact with elements on the template, then you will need to load the template so that the function call can complete without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
 
 _Angular Module:_
 
@@ -196,7 +196,7 @@ _Angular Module:_
 
 ### `setFixtures()` - Direct HTML Fixtures 
 
-In some situation, the static elements provided by the template will be not satisfy the needed condition for the function. For instance, the function `getInstanceVPCName` below expects the select element `vpc_network` to be populated with options. In real running application condition, the options will be populated by async calls on load. How to mock such AJAX call is described below, however, if your intention is to limit the scope of testing for this specific function only, then you could work around the process of populating the options via AJAX call by directly providing HTML contents that simulate the populated selection element as seen in the `setFixtures()` call below.
+In some situation, the static elements provided by the template will be not satisfy the needed condition for testing the function. For instance, the function `getInstanceVPCName` below expects the select element `vpc_network` to be populated with options. In real scenario, the options will be populated by AJAX calls on load -- mock such AJAX call is described in the below section. However, if your intention is to limit the scope of testing for this specific function only, then you could directly provide the necessary HTML content in order to simulate the populated select options as seen in the `setFixtures()` call below:
 
 _Angular Module:_
 
@@ -226,7 +226,7 @@ _Jasmine Unit-test:_
 
 ### Mock HTTP Backend
 
-When writing unit-test for Angular modules, often it is necessary that the backend server to be simulated to allow certain function calls to complete or retrieve needed data. In such cases, Angular's `$httpBackend` module can be used to simulate the response from the backend server.
+When writing unit-test for Angular modules, often it becomes necessary to simulate the interaction with the backend server. In that case, `$httpBackend` module can be used to set up the responses from the backend server for predetermined AJAX calls.
 
 _Angular Module:_
 
@@ -277,7 +277,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$watch` test
 
-Angular's `$watch()` is frequently used to trigger events when a variable is updated. If you want to create a condition to trigger the `$watch()` setup to react, you could use `$apply()` call to have the update to be detected by Angular module.
+`$watch()` is one of the most frequently used function in Angulat, which is to trigger events when the watched object is updated. When you need `$watch()` function to react in unit-test, you could call `$apply()` to have the latest updates to be detected by Angular module.
 
 _Angular Module:_
 
@@ -299,7 +299,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$on` test 
 
-In some Angular modules, we have `$on()` setup to detect any broadcast signal from other Angular modules. When setting up the unit-test for this setup, you could directly trigger the expecting broadcast signal by using `$broadcast()` call as seen below.
+In Angular,`$on()` is used to detect any broadcast signal from other Angular modules. For testing such setup, you could directly send out the signal by using `$broadcast()` call.
 
 _Angular Module:_
 
@@ -320,7 +320,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$broadcast` test
 
-Paired with `$on()`, you would also want to setup the unit-test for ensuring the condition for the corresponding broadcast signal is made. If you want to check if the `$broadcast()` call is triggered correctly, you could use `spyOn()` and `toHaveBeenCalledWith()` setup on the `$broadcast()` call with the proper signal signatures as seen below.
+Paired with `$on()`, you would also want to write unit-test for ensuring the `$broadcast` condition on the other module. If you want to check if the `$broadcast()` call is triggered correctly, you could use `spyOn()` and `toHaveBeenCalledWith()` setup on `$broadcast()` to check for the proper signal signatures.
 
 _Angular Module:_
 
