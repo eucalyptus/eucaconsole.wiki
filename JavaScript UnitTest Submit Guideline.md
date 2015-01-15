@@ -91,7 +91,9 @@ _Angular Module:_
             ... 
         }); 
 
-For the `SecurityGroupRules` module above, be sure that all the dependencies modules -- of course, also the test module itself -- are also provided in `karma.conf.js` file. If the test requires the template to be loaded as well, then the template will also need to be provided on the list, which will be discussed below.
+When testing the `SecurityGroupRules` module above, be sure that all the dependencies modules, `('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])` are listed in `karma.conf.js` file.
+
+If the test requires the template to be loaded as well, then the template also needs to be included on the list, which will be discussed in the below template section.
 
 _karma.conf.js:_
 
