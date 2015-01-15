@@ -123,7 +123,7 @@ _Jasmine Unit-test:_
         });
     });
 
-### `SpyOn()` and `toHaveBeenCalled()`
+### `spyOn()` and `toHaveBeenCalled()`
 
 The function `resetValues()` below contains another function call `cleanupSelections()` within. If you want to write a unit-test to ensure that the function `cleanupSelections()` gets called whenever `resetValues()` is called, `SpyOn()` and `toHaveBeenCalled()` pair can be used as below.
 
@@ -186,7 +186,7 @@ _Angular Module:_
         }, 500);
     };
 
-### `setFixtures()` - Direct HTML 
+### `setFixtures()` - Direct HTML Fixtures 
 
 In some situation, the static elements provided by the template will be not satisfy the needed condition for the function. For instance, the function `getInstanceVPCName` below expects the select element `vpc_network` to be populated with options. In real running application condition, the options will be populated by async calls on load. How to mock such AJAX call is described below, however, if your intention is to limit the scope of testing for this specific function only, then you could work around the process of populating the options via AJAX call by directly providing HTML contents that simulate the populated selection element as seen in the `setFixtures()` call below.
 
