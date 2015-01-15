@@ -200,7 +200,7 @@ _Angular Module:_
 
 ### `setFixtures()` - Direct HTML Fixtures 
 
-In some situations, the static elements provided by the template will be not satisfy the needed condition for testing the function. For instance, the function `getInstanceVPCName` below expects the select element `vpc_network` to be populated with options. In real scenario, the options will be populated by AJAX calls on load -- mock such AJAX call is described in the below section. However, if your intention is to limit the scope of testing for this specific function only, then you could directly provide the necessary HTML content in order to simulate the populated select options as seen in the `setFixtures()` call below:
+In some situations, the static elements provided by the template will be not satisfy the needed condition for testing the function. For instance, the function `getInstanceVPCName` below expects the select element `vpc_network` to be populated with options. In a real scenario, the options will be populated by AJAX calls on load -- mocking such AJAX call is described in the below section. However, if your intention is to limit the scope of testing for this specific function only, then you could directly provide the necessary HTML content in order to simulate the populated select options as seen in the `setFixtures()` call below:
 
 _Angular Module:_
 
