@@ -184,19 +184,18 @@ Notice above that `template.replace()` lines update the template's elements to d
 
 **Template is required**
 
-In some cases, when a function contains calls that interact with elements on the template, then you will have to provide the template so that the function call can complete without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
+In some cases, when a function contains calls that interact with elements on the template, then you will have to provide the template so that the function call can complete without error. For instance, the function `cleanupSelections` below contains `jQuery` calls in the middle of procedure. Without the template provided, the function will not be able to complete the execution.
 
 _Angular Module:_
 
     $scope.cleanupSelections = function () {
-        $timeout( function(){
-            if( $('#ip-protocol-select').children('option').first().html() == '' ){
-                $('#ip-protocol-select').children('option').first().remove();
-            }
-            if( $('#groupname-select').children('option').first().html() == '' ){
-                $('#groupname-select').children('option').first().remove();
-            }
-        }, 500);
+        ...
+        if( $('#ip-protocol-select').children('option').first().html() == '' ){
+            $('#ip-protocol-select').children('option').first().remove();
+        }
+        ...
+        // Section needs to be tested
+        ...
     };
 
 ### `setFixtures()` - Direct HTML Fixtures 
