@@ -73,12 +73,12 @@ A minimal setup for writing a unit-test for Angular module using Jasmine framewo
 
 A simple Jasmine unit-test call would consist of  
 
-    it("<literal description of this unit-test>", function() {
-        //test procedure comes here
+    it("<literal description of test>", function() {
+        // test procedure comes here
         expect(<value>).MATCHER();
     });
 
-The list of the expected value matchers can be found in [Jasmine 2.0 Documentation](http://jasmine.github.io/2.0/introduction.html)
+The list of the Jasmine native matchers can be found in [Jasmine 2.0 Documentation](http://jasmine.github.io/2.0/introduction.html)
 
 _Angular Module:_
 
@@ -125,7 +125,7 @@ _Jasmine Unit-test:_
 
 ### `spyOn()` and `toHaveBeenCalled()`
 
-The function `resetValues()` below contains another function call `cleanupSelections()` within. If you want to write a unit-test to ensure that the function `cleanupSelections()` gets called whenever `resetValues()` is called, `SpyOn()` and `toHaveBeenCalled()` pair can be used as below.
+The function `resetValues()` below contains another function call `cleanupSelections()` within. If you want to write a unit-test to ensure that the function `cleanupSelections()` gets called whenever `resetValues()` is called, `spyOn()` and `toHaveBeenCalled()` pair can be used as below.
 
 _Angular Module:_
 
@@ -150,9 +150,9 @@ _Jasmine Unit-test:_
 
 The unit-test can be also used to prevent some critical elements on the template from being altered without consideration.
 
-The `beforeEach()` block below shows how to load a template before running the unit-test. The template `securitygroup_rules.pt` will be loaded onto PhantomJS's environment so that a function call such as `$('#inbound-rules-tab')` can be called to grab the static element of the template.
+The `beforeEach()` block below shows how to load a template before running the unit-test. The template `securitygroup_rules.pt` will be loaded onto `PhantomJS`'s environment so that a function call such as `$('#inbound-rules-tab')` can be called to grab the static element of the template.
 
-The `template.replace()` lines are needed to disable the template's `<script src=""></script`> and `<link></link>` elements. When a template is loaded onto PhantomJS, PhantomJS tries to further load other JS or CSS files appeared on those elements, which can be troublesome if their locations are not properly provided in the template -- for instance, some paths to those listed files in the template were specified using dynamic path, in which case PhantomJS results in error. Thus, a workaround was to disable such elements on the template and to load the dependencies directly using the karma configuration.
+The `template.replace()` lines are needed to disable the template's `<script src=""></script`> and `<link></link>` elements. When a template is loaded onto `PhantomJS`, `PhantomJS` tries to further load other JS or CSS files appeared on those elements, which can be troublesome if their locations are not properly provided in the template -- for instance, some paths to those listed files in the template were specified using dynamic path, in which case `PhantomJS` results in error. Thus, a workaround was to disable such elements on the template and to load the dependencies directly using the karma configuration.
 
 _Jasmine Unit-test:_
 
@@ -312,7 +312,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$broadcast` test
 
-Paired with `$on()`, you would also want to setup the unit-test for ensuring the condition for the corresponding broadcast signal is made. If you want to check if the `$broadcast()` call is triggered correctly, you could use `SpyOn()` and `toHaveBeenCalledWith()` setup on the `$broadcast()` call with the proper signal signatures as seen below.
+Paired with `$on()`, you would also want to setup the unit-test for ensuring the condition for the corresponding broadcast signal is made. If you want to check if the `$broadcast()` call is triggered correctly, you could use `spyOn()` and `toHaveBeenCalledWith()` setup on the `$broadcast()` call with the proper signal signatures as seen below.
 
 _Angular Module:_
 
