@@ -279,11 +279,7 @@ _Jasmine Unit-test:_
         });
     });
 
-Also notice how `setFixtures()` is used in `beforeEach()` to prepare for the `jQuery` call
-
-    var csrf_token = $('#csrf_token').val();
-
-in the function `getAllSecurityGroups`.
+Also notice how `setFixtures()` is used in `beforeEach()` to prepare for the `jQuery` line `var csrf_token = $('#csrf_token').val();` in the function `getAllSecurityGroups`.
 
 ### Angular `$watch` test
 
