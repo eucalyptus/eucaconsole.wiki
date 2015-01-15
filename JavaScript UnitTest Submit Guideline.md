@@ -59,9 +59,7 @@ maps to the Angular module,
 
 ### karma.conf.js
 
-In order for `karma` to run the Jasmine Spec files, the Spec, Angular module, and template files must be all listed in the `karma`'s configuration file `karma.conf.js`.
-
-For instance, when testing the Angular module `SecurityGroupRules` below, be sure that all the dependencies modules, `('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])` are listed in `karma.conf.js` file. If the test requires a template to be loaded, then the template also needs to be included in the list.
+When testing the Angular module `SecurityGroupRules` below, be sure that all the dependencies modules, `('SecurityGroupRules', ['CustomFilters', 'EucaConsoleUtils'])` are listed in `karma.conf.js` file. If the test requires a template to be loaded, then the template also needs to be included in the list.
 
 _Angular Module:_
 
