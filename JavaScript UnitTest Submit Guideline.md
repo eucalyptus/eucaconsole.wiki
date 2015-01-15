@@ -184,7 +184,7 @@ Notice above that `template.replace()` lines update the template's elements to d
 
 **Template is required**
 
-In some cases, when a function contains calls that interact with elements on the template, then you will have to provide the template so that the function call can complete without error. For instance, the function `cleanupSelections` below contains `jQuery` calls in the middle of procedure. Without the template provided, the function will not be able to complete the execution.
+In some cases, when a function contains calls that interact with elements on the template, then you will have to provide the template so that the function call can complete without error. For instance, the function `cleanupSelections` below contains `jQuery` calls in the middle of procedure. Without the template provided, the function will not be able to complete the execution since those `jQuery` lines will error out.
 
 _Angular Module:_
 
