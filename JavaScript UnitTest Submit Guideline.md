@@ -1,6 +1,6 @@
 # Setup Unit-test Environment
 
-### Install npm
+### Install `npm`
 Install `npm`, a package manager for JavaScript, if missing.
 
 On `CentOS`, run 
