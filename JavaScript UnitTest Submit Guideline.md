@@ -51,11 +51,11 @@ The directory for Jasmine Spec files is located at
 
 The Jasmine Spec files contains the implementation of the JavaScript unit-test where each Jasmine Spec file is mapped to the Angular module used in this project. For instance, the unit-test
 
-`spec_launchconfig_wizard.js`
+`spec_security_group_rules.js`
 
 maps to the Angular module,
 
-`launchconfig_wizard.js`
+`security_group_rules.js`
 
 ### karma.conf.js
 
@@ -80,6 +80,7 @@ _karma.conf.js:_
         'static/js/pages/custom_filters.js',
         'static/js/pages/eucaconsole_utils.js',
         'static/js/widgets/securitygroup_rules.js',
+        'static/js/jasmine-spec/spec_security_group_rules.js',
         ...
     ]
 
