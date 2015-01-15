@@ -182,7 +182,9 @@ _Jasmine Unit-test:_
 
 Notice above that `template.replace()` lines update the template's elements to disable `<script src=""></script`> and `<link></link>`. When the template is loaded onto `PhantomJS`, `PhantomJS` tries to continue loading other JS or CSS files appeared on the template. The loading of such files becomes an issue if their locations are not properly provided in the template -- for instance, the files contain dynamic paths, then `PhantomJS` results in error since it will not be able to locate the files. A workaround for this issue is to disable `<script>` and `<link>` elements on the template and, instead, load such files directly using the karma configuration list `karma.conf.js`.
 
-In some cases, when a function contains calls that interact with elements on the template, then you will need to load the template so that the function call can complete without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
+**Template is required**
+
+In some cases, when a function contains calls that interact with elements on the template, then you will have to provide the template so that the function call can complete without error. The function `cleanupSelections` below contains multiple `jQuery` calls for grabbing select elements.
 
 _Angular Module:_
 
