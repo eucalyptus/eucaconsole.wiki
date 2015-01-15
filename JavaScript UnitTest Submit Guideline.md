@@ -320,7 +320,7 @@ _Jasmine Unit-test:_
 
 ### Angular `$broadcast` test
 
-Paired with `$on()`, you would also want to write unit-test for ensuring the `$broadcast` condition on the other module. If you want to check if the `$broadcast()` call is triggered correctly, you could use `spyOn()` and `toHaveBeenCalledWith()` setup on `$broadcast()` to check for the proper signal signatures.
+Paired with `$on()`, you would also want to write unit-test for ensuring the `$broadcast()` call's condition. For such purpose, `spyOn()` and `toHaveBeenCalledWith()` setup, explained above, can be used on `$broadcast()` to check for its proper signal signatures.
 
 _Angular Module:_
 
