@@ -15,7 +15,11 @@ At the project's home directory `./eucaconsole`, run
 
 to install npm packages listed in the file `package.json`.
 
-The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to construct the JavaScript Unit-test environment on your machine.
+The step above will install `Grunt`, `Karma`, and `PhantomJS` dependencies to construct the JavaScript Unit-test environment on your machine. And, run
+
+`npm install -g grunt-cli`
+
+to allow `grunt` command line tools to run on your console.
 
 ---
 
