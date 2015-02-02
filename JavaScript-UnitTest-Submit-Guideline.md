@@ -352,6 +352,8 @@ _Jasmine Unit-test:_
 
 ### Angular `$timeout` test
 
+When a function in Angular module contains `$timeout()` call, `$timeout.flush()` call is needed in the unit-test to ensure that the instructions within `$timeout()` have been completed. The example below shows how to verify if the function `updateTerminationPoliciesOrder` is called when `$watch` event gets triggered. Notice the function resides within `$timeout()`, thus on Jasmine's unit-test, `timeout.flush()` is called prior to examine the status of the target function  `updateTerminationPoliciesOrder`. Also notice how `$timeout` is injected into angular mock module and passed to the unit-test function as variable `timeout`.
+
 _Angular Module:_
 
     $scope.$watch('terminationPoliciesUpdate', function () {
