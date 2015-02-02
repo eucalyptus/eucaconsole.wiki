@@ -349,3 +349,37 @@ _Jasmine Unit-test:_
         scope.$apply();
         expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
     });
+
+### Angular `$timeout` test
+
+_Angular Module:_
+
+    $scope.$watch('terminationPoliciesUpdate', function () {
+        $timeout(function (){
+            $scope.updateTerminationPoliciesOrder();
+            $scope.rearrangeTerminationPoliciesOptions($scope.terminationPoliciesOrder);
+        });
+    }, true);
+
+_Jasmine Unit-test:_
+
+    var scope, ctrl, timeout;
+    beforeEach(angular.mock.inject(function($controller, $rootScope, $timeout) {
+        scope = $rootScope.$new();
+        // Handle $timeout() events in Angular module 
+        timeout = $timeout;
+        ctrl = $controller('ScalingGroupPageCtrl', {
+            $scope: scope
+        });
+    }));
+
+    ...
+
+    it("Should call updateTerminationPoliciesOrder when terminationPoliciesUpdate is updated", function() {
+        spyOn(scope, 'updateTerminationPoliciesOrder');
+        scope.setWatch();
+        scope.terminationPolicies = ['NewestInstance', 'ClosestToNextInstanceHour'];
+        scope.$apply();
+        timeout.flush();
+        expect(scope.updateTerminationPoliciesOrder).toHaveBeenCalled();
+    });
