@@ -358,11 +358,13 @@ The example below shows a sample unit-test that is to verify whether the functio
 
 _Angular Module:_
 
-    $scope.$watch('terminationPoliciesUpdate', function () {
-        $timeout(function (){
-            $scope.updateTerminationPoliciesOrder();
-        });
-    }, true);
+    $scope.setWatch = function () {
+        $scope.$watch('terminationPoliciesUpdate', function () {
+            $timeout(function (){
+                $scope.updateTerminationPoliciesOrder();
+            });
+        }, true);
+    };
 
 _Jasmine Unit-test:_
 
