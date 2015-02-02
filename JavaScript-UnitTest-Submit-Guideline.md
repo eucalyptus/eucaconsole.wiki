@@ -361,7 +361,6 @@ _Angular Module:_
     $scope.$watch('terminationPoliciesUpdate', function () {
         $timeout(function (){
             $scope.updateTerminationPoliciesOrder();
-            $scope.rearrangeTerminationPoliciesOptions($scope.terminationPoliciesOrder);
         });
     }, true);
 
