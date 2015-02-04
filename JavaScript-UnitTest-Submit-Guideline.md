@@ -328,7 +328,7 @@ _Jasmine Unit-test:_
         expect(scope.securityGroupVPC).toEqual('vpc-12345678');
     });
 
-### Angular `$broadcast` test
+### Angular `$broadcast` and `$emit` test
 
 Paired with `$on()`, you would also want to write unit-test for ensuring the `$broadcast()` call's condition. For such purpose, `spyOn()` and `toHaveBeenCalledWith()` setup can be used on `$broadcast()` to check for its proper signal signatures.
 
@@ -349,6 +349,18 @@ _Jasmine Unit-test:_
         scope.$apply();
         expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
     });
+
+Similarly you can also test `$emit` with the `spyOn` approach above.
+
+_Angular Module:_
+
+    $scope.$emit('tagUpdate');
+
+_Jasmine Unit-test:_
+
+    spyOn(scope, '$emit');
+    expect(scope.$emit).toHaveBeenCalledWith('tagUpdate');
+
 
 ### Angular `$timeout` test
 
