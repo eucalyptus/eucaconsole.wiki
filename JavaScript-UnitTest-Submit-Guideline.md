@@ -350,7 +350,7 @@ _Jasmine Unit-test:_
         expect(scope.$broadcast).toHaveBeenCalledWith('updateVPC', scope.securityGroupVPC);
     });
 
-Similarly you can also test `$emit` with the `spyOn` approach above.
+Similar to `$broadcast`, you can also test `$emit` with the `spyOn` approach above:
 
 _Angular Module:_
 
@@ -359,6 +359,7 @@ _Angular Module:_
 _Jasmine Unit-test:_
 
     spyOn(scope, '$emit');
+    ...
     expect(scope.$emit).toHaveBeenCalledWith('tagUpdate');
 
 
