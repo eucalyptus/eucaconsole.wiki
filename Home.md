@@ -10,6 +10,8 @@
 
 [Contributing Translations](https://github.com/eucalyptus/eucaconsole/wiki/Contributing-Translations)
 
+[Code Review Criteria](https://github.com/eucalyptus/eucaconsole/wiki/Code-Review-Criteria)
+
 ## External Dependencies
 
 [koenpunt/option_adding chosen widget](https://github.com/eucalyptus/eucaconsole/wiki/Chosen-Widget)
