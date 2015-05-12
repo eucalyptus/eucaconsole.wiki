@@ -24,6 +24,7 @@ Documented here is the criteria for a pull request (PR) to pass a code review.  
 - HTML code indentation level *should* be 4 spaces when possible.  If a file has many levels of nesting, 2 spaces *may* be used for indentation, as long as the entire file is consistent.
 - Inline JS (within script tags and in HTML attributes) *must* be avoided.
 - References to JS files in script tags *must* use the minified version of the file when available.
+- HTML attributes must use double quotes, not single quotes
 
 ### Criteria for JS
 - All JS code *must* pass the JSHint lint checker.
