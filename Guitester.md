@@ -1,6 +1,6 @@
 ## Introduction
 
-Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of Remote Selenium Webdriver.
+Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of [Remote Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-selenium-remote-webdriver,-VNC-server-and-Firefox-on-Centos-6).
 
 
 ## Configuring your environment
