@@ -17,6 +17,12 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
 ### On Mac
 
+You need to install python and selenium. 
+
+To install python you can use Homebrew with the following command:
+`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" `
+[Help](http://docs.python-guide.org/en/latest/starting/install/osx/)
+
 `sudo easy_install virtualenv`
 
 `virtualenv guitester_env`
