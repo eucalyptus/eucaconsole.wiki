@@ -17,6 +17,13 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
 ### On Mac
 
+`sudo easy_install virtualenv`
+
+`virtualenv guitester_env`
+
+`cd guitester_env/bin; source activate`
+
+
 
 ## Getting started
 
