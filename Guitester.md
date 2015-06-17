@@ -26,4 +26,4 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
 `from guitester.guiec2 import GuiEC2`
 
-`tester = GuiEC2(<webdriver URL i.e. "http://10.111.80.115:4444/wd/hub">,<console URL>)`
+`tester = GuiEC2(<Remote Webdriver i.e. "http://10.111.80.115:4444/wd/hub">,<console URL>)`
