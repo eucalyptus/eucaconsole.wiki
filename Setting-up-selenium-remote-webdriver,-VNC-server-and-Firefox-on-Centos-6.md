@@ -17,21 +17,31 @@ Run the following script on your Centos 6 machine:
 `chkconfig vncserver on`
 
 `prog=/usr/bin/vncpasswd`
+
 `mypass="foobar"`
 
 `/usr/bin/expect <<EOF`
+
 `spawn "$prog"`
+
 `expect "Password:"`
+
 `send "$mypass\r"`
+
 `expect "Verify:"`
+
 `send "$mypass\r"`
 
 `expect eof`
+
 `EOF`
+
 `echo "Hello!"`
+
 `echo 'VNCSERVERS="1:root" VNCSERVERARGS[1]="-geometry 1280x1024"' >> /etc/sysconfig/vncservers`
 
 `service vncserver restart`
+
 `pkill vnc`
 
 `echo 'exec gnome-session &' >> ~/.vnc/xstartup`
@@ -43,5 +53,7 @@ Run the following script on your Centos 6 machine:
 `service vncserver restart`
 
 `export DISPLAY=:1`
+
 `yum install -y java`
+
 `java -jar selenium-server-standalone-2.44.0.jar -Dwebdriver.enable.native.events=1 &`
