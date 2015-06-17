@@ -20,28 +20,28 @@ Run the following script on your Centos 6 machine:
 `mypass="foobar"`
 
 `/usr/bin/expect <<EOF`
-spawn "$prog"
-expect "Password:"
-send "$mypass\r"
-expect "Verify:"
-send "$mypass\r"
+`spawn "$prog"`
+`expect "Password:"`
+`send "$mypass\r"`
+`expect "Verify:"`
+`send "$mypass\r"`
 
-expect eof
-EOF
-echo "Hello!"
-echo 'VNCSERVERS="1:root" VNCSERVERARGS[1]="-geometry 1280x1024"' >> /etc/sysconfig/vncservers
+`expect eof`
+`EOF`
+`echo "Hello!"`
+`echo 'VNCSERVERS="1:root" VNCSERVERARGS[1]="-geometry 1280x1024"' >> /etc/sysconfig/vncservers`
 
-service vncserver restart
-pkill vnc
+`service vncserver restart`
+`pkill vnc`
 
-echo 'exec gnome-session &' >> ~/.vnc/xstartup
+`echo 'exec gnome-session &' >> ~/.vnc/xstartup`
 
-sed -i "s/twm/#twm/g" /root/.vnc/xstartup
+`sed -i "s/twm/#twm/g" /root/.vnc/xstartup`
 
-service vncserver start
+`service vncserver start`
 
-service vncserver restart
+`service vncserver restart`
 
-export DISPLAY=:1
-yum install -y java
-java -jar selenium-server-standalone-2.44.0.jar -Dwebdriver.enable.native.events=1 &
+`export DISPLAY=:1`
+`yum install -y java`
+`java -jar selenium-server-standalone-2.44.0.jar -Dwebdriver.enable.native.events=1 &`
