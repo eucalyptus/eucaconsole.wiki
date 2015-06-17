@@ -23,8 +23,6 @@ To install python you can use Homebrew with the following command:
 `$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" `
 [Help](http://docs.python-guide.org/en/latest/starting/install/osx/)
 
-`brew install python`
-
 `easy_install selenium`
 
 It is a general best practice to use Virtualenv to create your environment:
