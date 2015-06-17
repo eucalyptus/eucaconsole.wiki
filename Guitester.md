@@ -7,7 +7,7 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
 ### On Centos 6
 
-`yum check ipython
+`yum check ipython`
 
  yum -y install ipython git
 
