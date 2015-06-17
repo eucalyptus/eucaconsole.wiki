@@ -18,7 +18,7 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 ### On Mac
 
 
-## Using Guitester with ipython
+## Getting started
 
 `cd eucaconsole/tests/selenium/guiops`
 
