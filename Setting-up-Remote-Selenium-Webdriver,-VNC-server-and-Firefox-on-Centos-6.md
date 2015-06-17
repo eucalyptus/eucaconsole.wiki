@@ -1,4 +1,4 @@
-Run the following script on your Centos 6 machine:
+### Run the following script on your Centos 6 machine:
 
 `#!/bin/bash -xe`
 
