@@ -1,22 +1,25 @@
 Run the following script on your Centos 6 machine:
 
-#!/bin/bash -xe
-yum install wget
-wget http://selenium-release.storage.googleapis.com/2.44/selenium-server-standalone-2.44.0.jar
-yum -y groupinstall Desktop
+`#!/bin/bash -xe`
 
-yum -y install gnome-core xfce4 firefox
+`yum install wget`
 
-yum -y install tigervnc-server
+`wget http://selenium-release.storage.googleapis.com/2.44/selenium-server-standalone-2.44.0.jar`
 
-yum -y  install expect
+`yum -y groupinstall Desktop`
 
-chkconfig vncserver on
+`yum -y install gnome-core xfce4 firefox`
 
-prog=/usr/bin/vncpasswd
-mypass="foobar"
+`yum -y install tigervnc-server`
 
-/usr/bin/expect <<EOF
+`yum -y  install expect`
+
+`chkconfig vncserver on`
+
+`prog=/usr/bin/vncpasswd`
+`mypass="foobar"`
+
+`/usr/bin/expect <<EOF`
 spawn "$prog"
 expect "Password:"
 send "$mypass\r"
