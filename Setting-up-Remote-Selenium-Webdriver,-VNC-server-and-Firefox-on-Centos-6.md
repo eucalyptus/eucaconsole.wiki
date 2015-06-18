@@ -2,6 +2,8 @@
 
 `#!/bin/bash -xe`
 
+`dbus-uuidgen > /var/lib/dbus/machine-id`
+
 `yum install wget`
 
 `wget http://selenium-release.storage.googleapis.com/2.44/selenium-server-standalone-2.44.0.jar`
