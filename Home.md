@@ -22,3 +22,4 @@
 
 ## Testing with Guitester framework
 [Introduction and Setup](https://github.com/eucalyptus/eucaconsole/wiki/Introduction-to-Guitester)
+[Launching Local Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver)
