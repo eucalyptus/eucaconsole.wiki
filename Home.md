@@ -19,3 +19,5 @@
 ## JavaScript Unit-test
 
 [JavaScript UnitTest Submit Guideline](https://github.com/eucalyptus/eucaconsole/wiki/JavaScript-UnitTest-Submit-Guideline)
+
+## Testing with Guitester framework
