@@ -1,9 +1,9 @@
 Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of [Local](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver) or [Remote Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-Remote-Selenium-Webdriver,-VNC-server-and-Firefox-on-Centos-6).
 
 
-## Configuring your environment
+### Configuring your environment
 
-### On Centos 6
+#### On Centos 6
 
 `yum check ipython`
 
@@ -13,7 +13,7 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
  `git clone https://github.com/eucalyptus/guitester`
 
-### On Mac
+#### On Mac
 
 You need to install python and selenium. 
 
@@ -35,7 +35,7 @@ It is a general best practice to use Virtualenv to create your environment:
 
 
 
-## Getting started
+### Getting started
 
 `git clone https://github.com/eucalyptus/eucaconsole`
 
