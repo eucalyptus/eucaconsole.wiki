@@ -1,8 +1,3 @@
-# Guitester
-Testing platform for eucaconsole - the graphical user interface of eucalyptus. 
-
-## Introduction
-
 Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of [Local](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver) or [Remote Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-Remote-Selenium-Webdriver,-VNC-server-and-Firefox-on-Centos-6).
 
 
