@@ -42,9 +42,9 @@ It is a general best practice to use Virtualenv to create your environment:
 
 ## Getting started
 
-`git clone https://github.com/eucalyptus/guitester`
+`git clone https://github.com/eucalyptus/eucaconsole`
 
-`cd guitester/guitester`
+`cd eucaconsole/tests/selenium/guiops`
 
 `ipython`
 
