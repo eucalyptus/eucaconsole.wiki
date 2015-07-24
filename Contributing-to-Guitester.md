@@ -27,10 +27,6 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 `Example: in guiec2.py `
  `def delete_keypair_from_detail_page(self, keypair_name):`
-        `"""`
-        `Navigates to Keypair View via menu, finds keypair, goes to keypair detail page via keypair name link.       Deletes keypair.`
-        `:param keypair_name:`
-        `"""`
         `BasePage(self).goto_keypair_view_page_via_menu()`
         `KeypairLanding(self).click_keypair_link_on_view_page(keypair_name)`
         `KeypairDetailPage(self, keypair_name).click_action_delete_keypair_on_detail_page()`
