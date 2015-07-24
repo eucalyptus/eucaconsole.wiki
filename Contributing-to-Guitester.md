@@ -6,7 +6,7 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 * Each modal dialog should have its own class in tests/selenium/guiops/dialogs/resource_type_dialogs.py for each resource_type.
 
-Example: CreateSnapshotModal, DeleteSnapshotModal, RegisterSnapshotAsImageModal are classes in tests/selenium/guiops/dialogs/snapshot_dialogs.py
+`Example: CreateSnapshotModal, DeleteSnapshotModal, RegisterSnapshotAsImageModal are classes in tests/selenium/guiops/dialogs/snapshot_dialogs.py`
 
  
 * Each page object must contain only operations that can be performed on that page. 
