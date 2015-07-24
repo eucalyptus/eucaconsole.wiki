@@ -1,3 +1,5 @@
+## How to build a new method for a given service type
+
 Guitester framework follows the Page Object Model (POM). Under this model, for each web page in the application there should be a corresponding page class. 
 
 * For each resource type its page classes should be placed in a directory named "resource_type" in  /tests/selenium/guiops/pages. 
@@ -34,3 +36,5 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `BasePage(self).goto_keypair_view_page_via_menu()`
         `KeypairLanding(self).verify_keypair_not_present_on_view_page(keypair_name)`
 
+
+## How to create a test
