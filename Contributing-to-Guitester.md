@@ -14,7 +14,7 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 * The name of each method should be very descriptive so that anyone can identify easily from the method name what action is performed. 
 
-'Example: click_create_volume_btn_on_landing_page, get_id_of_newly_created_volume, click_action_launch_instance_on_landing_page, click_terminate_instance_action_item_from_detail_page etc.' 
+`Example: click_create_volume_btn_on_landing_page, get_id_of_newly_created_volume, click_action_launch_instance_on_landing_page, click_terminate_instance_action_item_from_detail_page etc.`
 
 * Operations on each page are performed using selenium api methods located in tests/selenium/guiops/selenium_api/selenium_api.py that are in the core of Guitester framework.  
 
