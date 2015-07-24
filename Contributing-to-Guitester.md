@@ -23,4 +23,4 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `self.tester.click_element_by_css(self._volumes_tab_css)`
         `self.tester.click_element_by_css(self._attach_volume_tile_css)`
 
-* Each service type 
+* Each service type has its own class in tests/selenium/guiops/guitester:  guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py.
