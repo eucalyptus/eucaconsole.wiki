@@ -1,0 +1,1 @@
+Guitester framework follows the Page Object Model (POM). Under this model, for each web page in the application there should be a corresponding page class.
