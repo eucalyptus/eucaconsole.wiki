@@ -42,3 +42,7 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 All test sequences are located in tests/selenium/guiops/tests 
 
 Start by copying tests/selenium/guiops/tests/template.py. Change the name of the class Resource_operations_sequence to a descriptive name that would best describe your sequence. Add your tests, make sure that all created resources are then removed by the sequence. It is **very important** to give unique names to resources that will get names in the test use id_generator from the template when naming your resources.  
+
+#### Code review criteria 
+
+General rules of code review for eucaconsole may be applied. In addition, the reviewer must verify that the test sequences and high order methods (the ones in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver.
