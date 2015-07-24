@@ -39,4 +39,6 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 #### How to create a test sequence
 
-All test sequences are located in tests/selenium/guiops/tests
+All test sequences are located in tests/selenium/guiops/tests 
+
+Start by copying tests/selenium/guiops/tests/template.py. Change the name of the class Resource_operations_sequence to a descriptive name that would best describe your sequence. Add your tests, make sure that all created resources are then removed by the sequence. It is **very important** to give unique names to resources that will get names in the test use id_generator from the template when naming your resources.  
