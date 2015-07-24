@@ -37,4 +37,6 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `KeypairLanding(self).verify_keypair_not_present_on_view_page(keypair_name)`
 
 
-#### How to create a test
+#### How to create a test sequence
+
+All test sequences are located in tests/selenium/guiops/tests
