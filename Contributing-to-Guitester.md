@@ -45,4 +45,4 @@ Start by copying tests/selenium/guiops/tests/template.py. Change the name of the
 
 #### Code review criteria 
 
-General rules of code review for eucaconsole may be applied. In addition, the reviewer must verify that the test sequences and high order methods (the ones in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver.
+General rules of code review for eucaconsole may be applied. In addition, the reviewer must verify that the test sequences and high order methods (the ones submitted in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver.
