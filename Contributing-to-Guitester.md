@@ -23,7 +23,7 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `self.tester.click_element_by_css(self._volumes_tab_css)`
         `self.tester.click_element_by_css(self._attach_volume_tile_css)`
 
-* Each service type has its own class in tests/selenium/guiops/guitester:  guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py. These classes have the methods for resource operations that a user can perform via eucaconsole and typically involve a workflow that touches several pages.
+* Each service type has its own class in tests/selenium/guiops/guitester:  guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py. These classes have the methods for resource operations that a user can perform via eucaconsole and typically involve a workflow that involves several pages. It is **very important** to keep all the methods added to the above service classes in the format that follows the workflow of the operation as the pages change.
 
 `Example: in guiec2.py `
  `def delete_keypair_from_detail_page(self, keypair_name):`
@@ -33,3 +33,4 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `DeleteKeypairModal(self).click_delete_keypair_submit_button()`
         `BasePage(self).goto_keypair_view_page_via_menu()`
         `KeypairLanding(self).verify_keypair_not_present_on_view_page(keypair_name)`
+
