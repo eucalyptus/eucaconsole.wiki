@@ -1,4 +1,4 @@
-## How to build a new method for a given service type
+#### How to build a new method for a given service type
 
 Guitester framework follows the Page Object Model (POM). Under this model, for each web page in the application there should be a corresponding page class. 
 
@@ -37,4 +37,4 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
         `KeypairLanding(self).verify_keypair_not_present_on_view_page(keypair_name)`
 
 
-## How to create a test
+#### How to create a test
