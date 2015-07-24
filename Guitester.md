@@ -1,11 +1,9 @@
-## Introduction
-
-Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of [Remote Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-Remote-Selenium-Webdriver,-VNC-server-and-Firefox-on-Centos-6).
+Guitester is a testing framework for eucaconsole implemented with python selenium bindings. To use the framework you will need an instance of [Local](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver) or [Remote Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-Remote-Selenium-Webdriver,-VNC-server-and-Firefox-on-Centos-6).
 
 
-## Configuring your environment
+### Configuring your environment
 
-### On Centos 6
+#### On Centos 6
 
 `yum check ipython`
 
@@ -13,9 +11,9 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
  `sudo easy_install selenium`
 
- `git clone https://github.com/eucalyptus/eucaconsole/`
+ `git clone https://github.com/eucalyptus/guitester`
 
-### On Mac
+#### On Mac
 
 You need to install python and selenium. 
 
@@ -37,7 +35,9 @@ It is a general best practice to use Virtualenv to create your environment:
 
 
 
-## Getting started
+### Getting started
+
+`git clone https://github.com/eucalyptus/eucaconsole`
 
 `cd eucaconsole/tests/selenium/guiops`
 
@@ -45,7 +45,14 @@ It is a general best practice to use Virtualenv to create your environment:
 
 `from guitester.guiec2 import GuiEC2`
 
+for local webdriver:
+
+`tester = GuiEC2(<console URL>)`
+
+for remore webdriver:
+
 `tester = GuiEC2(<Remote Webdriver i.e. "http://10.111.80.115:4444/wd/hub">,<console URL>)`
+
 This will launch a copy of firefox browser and open eucaconsole.
 
 By typing `tester.` and tabbing out you can see all command options.
