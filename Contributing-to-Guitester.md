@@ -2,30 +2,30 @@
 
 Guitester framework follows the Page Object Model (POM). Under this model, for each web page in the application there should be a corresponding page class. 
 
-* For each resource type its page classes should be placed in a directory named "resource_type" in  /tests/selenium/guiops/pages. 
+1. For each resource type its page classes should be placed in a directory named "resource_type" in  /tests/selenium/guiops/pages. 
 
 `Example: instancedetail.py contains the class for the instance detail page and instance_lp.py contains the class for the instance landing page. These files are located in tests/selenium/guiops/pages/instance directory.`
 
-* Each modal dialog should have its own class in tests/selenium/guiops/dialogs/resource_type_dialogs.py for each resource_type.
+2. Each modal dialog should have its own class in tests/selenium/guiops/dialogs/resource_type_dialogs.py for each resource_type.
 
 `Example: CreateSnapshotModal, DeleteSnapshotModal, RegisterSnapshotAsImageModal are classes in tests/selenium/guiops/dialogs/snapshot_dialogs.py`
  
-* Each page object must contain only operations that can be performed on that page. 
+3. Each page object must contain only operations that can be performed on that page. 
 
 `Example: snapshot_detail.py contains methods like verify_snapshot_detail_page_loaded, click_action_delete_snapshot_on_detail_page, click_action_register_as_image_on_detail_page, click_action_create_volume_from_snapshot_on_detail_page, verify_snapshot_status_is_completed, get_snapshot_name_and_id etc.`
 
-* The name of each method should be very descriptive so that anyone can identify easily from the method name what action is performed. 
+4. The name of each method should be very descriptive so that anyone can identify easily from the method name what action is performed. 
 
 `Example: click_create_volume_btn_on_landing_page, get_id_of_newly_created_volume, click_action_launch_instance_on_landing_page, click_terminate_instance_action_item_from_detail_page etc.`
 
-* Operations on each page are performed using selenium api methods located in tests/selenium/guiops/selenium_api/selenium_api.py that are in the core of Guitester framework.  
+5. Operations on each page are performed using selenium api methods located in tests/selenium/guiops/selenium_api/selenium_api.py that are in the core of Guitester framework.  
 
 `Example:`
    `def click_action_attach_volume(self):`
         `self.tester.click_element_by_css(self._volumes_tab_css)`
         `self.tester.click_element_by_css(self._attach_volume_tile_css)`
 
-* Each service type has its own class in tests/selenium/guiops/guitester. They are as follows guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py. These classes have the methods for resource operations that a user can perform via eucaconsole and typically involve a workflow that involves several pages. It is **very important** to keep all the methods added to the above service classes in the format that follows the workflow of the operation as the pages change. Please refer to in guiec2.py for various examples.
+6. Each service type has its own class in tests/selenium/guiops/guitester. They are as follows guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py. These classes have the methods for resource operations that a user can perform via eucaconsole and typically involve a workflow that involves several pages. It is **very important** to keep all the methods added to the above service classes in the format that follows the workflow of the operation as the pages change. Please refer to in guiec2.py for various examples.
 
 `Example: `
  `def delete_keypair_from_detail_page(self, keypair_name):`
@@ -45,4 +45,6 @@ Start by copying tests/selenium/guiops/tests/template.py. Change the name of the
 
 #### Code review criteria 
 
-General rules of code review for eucaconsole are applied. In addition, the reviewer must verify that the test sequences and high order methods (the ones submitted in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver.
+General rules of code review for eucaconsole are applied. In addition the reviewer must verify that the guidelines from "How to build a new method for a given service type" were followed and the high order methods for service types look as described in 6. 
+
+In addition, the reviewer must verify that the test sequences and high order methods (the ones submitted in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver. 
