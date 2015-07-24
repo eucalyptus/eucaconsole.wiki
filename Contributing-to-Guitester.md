@@ -20,8 +20,8 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 `Example:`
 
-    `def click_action_attach_volume(self):`
-        `self.tester.click_element_by_css(self._volumes_tab_css)`
-        `self.tester.click_element_by_css(self._attach_volume_tile_css)`
+    ``def click_action_attach_volume(self):``
+        ``self.tester.click_element_by_css(self._volumes_tab_css)``
+        ``self.tester.click_element_by_css(self._attach_volume_tile_css)``
 
 * Each service type 
