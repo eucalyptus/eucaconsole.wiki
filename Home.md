@@ -23,6 +23,8 @@
 ## Testing with Guitester framework
 [Introduction and Setup](https://github.com/eucalyptus/eucaconsole/wiki/Guitester)
 
+[Contributing to Guitester](https://github.com/eucalyptus/eucaconsole/wiki/Contributing-to-Guitester)
+
 [Launching Local Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver)
 
 [Launching Remote Selenium Webdriver on Centos 6](https://github.com/eucalyptus/eucaconsole/wiki/Setting-up-Remote-Selenium-Webdriver,-VNC-server-and-Firefox-on-Centos-6)
