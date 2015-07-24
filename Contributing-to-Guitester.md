@@ -47,4 +47,6 @@ Start by copying tests/selenium/guiops/tests/template.py. Change the name of the
 
 General rules of code review for eucaconsole are applied. In addition the reviewer must verify that the guidelines from "How to build a new method for a given service type" were followed and the high order methods for service types look as described in 6. 
 
-In addition, the reviewer must verify that the test sequences and high order methods (the ones submitted in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver. 
+#### Criteria for merging code
+
+After confirming that the code review has passed the reviewer/tester must verify that the test sequences and high order methods (the ones submitted in guiasg.py, guicf.py, guiec2.py, guielb.py, guiiam.py, guis3.py) work correctly when executed on Firefox with local selenium webdriver. 
