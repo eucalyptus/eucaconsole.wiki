@@ -21,7 +21,7 @@
 [JavaScript UnitTest Submit Guideline](https://github.com/eucalyptus/eucaconsole/wiki/JavaScript-UnitTest-Submit-Guideline)
 
 ## Testing with Guitester framework
-[Introduction and Setup](https://github.com/eucalyptus/eucaconsole/wiki/Introduction-to-Guitester)
+[Introduction and Setup](https://github.com/eucalyptus/eucaconsole/wiki/Guitester)
 
 [Launching Local Selenium Webdriver](https://github.com/eucalyptus/eucaconsole/wiki/Launching-Local-Selenium-Webdriver)
 
