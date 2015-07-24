@@ -8,6 +8,6 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 * Operations on each page are performed using selenium api methods located in tests/selenium/guiops/selenium_api/selenium_api.py that are in the core of Guitester framework.  
 
-*
+* 
 
 
