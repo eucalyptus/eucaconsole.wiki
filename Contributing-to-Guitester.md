@@ -18,5 +18,9 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
 * Operations on each page are performed using selenium api methods located in tests/selenium/guiops/selenium_api/selenium_api.py that are in the core of Guitester framework.  
 
-* Each service type 
+`Example:`
+    `def click_action_attach_volume(self):`
+        `self.tester.click_element_by_css(self._volumes_tab_css)`
+        `self.tester.click_element_by_css(self._attach_volume_tile_css)`
 
+* Each service type 
