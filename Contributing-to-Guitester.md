@@ -2,15 +2,15 @@
 
 Guitester framework follows the Page Object Model (POM). Under this model, for each web page in the application there should be a corresponding page class. 
 
-1. 1. For each resource type its page classes should be placed in a directory named "resource_type" in  /tests/selenium/guiops/pages. 
+1.  For each resource type its page classes should be placed in a directory named "resource_type" in  /tests/selenium/guiops/pages. 
 
-1. `Example: instancedetail.py contains the class for the instance detail page and instance_lp.py contains the class for the instance landing page. These files are located in tests/selenium/guiops/pages/instance directory.`
+ `Example: instancedetail.py contains the class for the instance detail page and instance_lp.py contains the class for the instance landing page. These files are located in tests/selenium/guiops/pages/instance directory.`
 
-1. 2. Each modal dialog should have its own class in tests/selenium/guiops/dialogs/resource_type_dialogs.py for each resource_type.
+1.  Each modal dialog should have its own class in tests/selenium/guiops/dialogs/resource_type_dialogs.py for each resource_type.
 
 `Example: CreateSnapshotModal, DeleteSnapshotModal, RegisterSnapshotAsImageModal are classes in tests/selenium/guiops/dialogs/snapshot_dialogs.py`
  
-3. Each page object must contain only operations that can be performed on that page. 
+1. Each page object must contain only operations that can be performed on that page. 
 
 `Example: snapshot_detail.py contains methods like verify_snapshot_detail_page_loaded, click_action_delete_snapshot_on_detail_page, click_action_register_as_image_on_detail_page, click_action_create_volume_from_snapshot_on_detail_page, verify_snapshot_status_is_completed, get_snapshot_name_and_id etc.`
 
