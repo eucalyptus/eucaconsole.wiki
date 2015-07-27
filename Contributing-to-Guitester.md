@@ -14,9 +14,9 @@ Guitester framework follows the Page Object Model (POM). Under this model, for e
 
  `Example: snapshot_detail.py contains methods like verify_snapshot_detail_page_loaded, click_action_delete_snapshot_on_detail_page, click_action_register_as_image_on_detail_page, click_action_create_volume_from_snapshot_on_detail_page, verify_snapshot_status_is_completed, get_snapshot_name_and_id etc.`
 
-1. All variables for locators should be given a descriptive name that starts with underscore and contais the locator type in the end.
+1.  All variables for locators should be given a descriptive name that starts with underscore and contais the locator type in the end.
 
-`Example  _instance_action_menu_id, _first_pending_instance_status_css, _launch_more_like_this_actionmenu_item_css, _delete_keypair_action_menuitem_id `
+ `Example:  _instance_action_menu_id, _first_pending_instance_status_css, _launch_more_like_this_actionmenu_item_css, _delete_keypair_action_menuitem_id `
 
 1.  The name of each method should be very descriptive so that anyone can identify easily from the method name what action is performed. 
 
