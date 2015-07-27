@@ -43,7 +43,7 @@ It is a general best practice to use Virtualenv to create your environment:
 
 `ipython`
 
-`from guitester.guiec2 import GuiEC2`
+`from guiops.guiops import GuiOps`
 
 for local webdriver:
 
