@@ -8,7 +8,7 @@
 
 `yum -y groupinstall Desktop`
 
-`yum -y install gnome-core xfce4 firefox`
+`yum -y install gnome-core xfce4 firefox`  # or try `yum -y groupinstall Xfce` I got error on centos "No package xfce4 available." (mbacchi 8/13/2015)
 
 `yum -y install tigervnc-server`
 
