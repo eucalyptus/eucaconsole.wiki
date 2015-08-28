@@ -49,7 +49,7 @@ Start by copying tests/selenium/guiops/tests/template.py. Change the name of the
 
 #### Code review criteria 
 
-General rules of code review for eucaconsole are applied. In addition the reviewer must verify that the guidelines from "How to build a new method for a given service type" were followed and the high order methods for service types look as described in 6. 
+[General rules of code review for eucaconsole](https://github.com/eucalyptus/eucaconsole/wiki/Code-Review-Criteria) are applied. In addition the reviewer must verify that the guidelines from "How to build a new method for a given service type" were followed and the high order methods for service types look as described in 6. 
 
 #### Criteria for merging code
 
