@@ -1,4 +1,4 @@
-Download the latest selenium.jar webdriver file from here: http://goo.gl/cvntq5
+Download the latest selenium.jar webdriver file from here: http://www.seleniumhq.org/download/
 
 Launch webdriver server with the following command
 
