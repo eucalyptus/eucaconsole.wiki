@@ -54,6 +54,8 @@ Assuming you're in the tests/selenium/guiops/tests folder, run a test by passing
 
 If the CLI complains with a "ImportError: No module named guiops.guiops" error, the guiops folder must be added to PYTHONPATH.
 
+    export PYTHONPATH=$PYTHONPATH:guitester
+
 
 #### Code review criteria 
 
