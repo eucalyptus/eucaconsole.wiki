@@ -47,6 +47,17 @@ All test sequences are located in tests/selenium/guiops/tests
 
 Start by copying tests/selenium/guiops/tests/template.py. Change the name of the class Resource_operations_sequence to a descriptive name that would best describe your sequence. Add your tests, make sure that all created resources are then removed by the sequence. It is **very important** to give unique names to resources that will get names in the test use id_generator from the template when naming your resources.  
 
+#### How to run a test sequence via the CLI
+Assuming you're in the tests/selenium/guiops/tests folder, run a test by passing the required options (console URL, account, username, and password)
+
+    python volumes.py -c https://localhost -a testaccount -u admin -p password
+
+If the CLI complains with a "ImportError: No module named guiops.guiops" error, add guiops to sys.path via the following...
+
+    import sys; sys.path.append('../guiops')
+
+Be sure the following line precedes the "from guiops.guiops import GuiOps" line.
+
 #### Code review criteria 
 
 [General rules of code review for eucaconsole](https://github.com/eucalyptus/eucaconsole/wiki/Code-Review-Criteria) are applied. In addition the reviewer must verify that the guidelines from "How to build a new method for a given service type" were followed and the high order methods for service types look as described in 6. 
