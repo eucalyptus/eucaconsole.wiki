@@ -52,11 +52,8 @@ Assuming you're in the tests/selenium/guiops/tests folder, run a test by passing
 
     python volumes.py -c https://localhost -a testaccount -u admin -p password
 
-If the CLI complains with a "ImportError: No module named guiops.guiops" error, add guiops to sys.path via the following...
+If the CLI complains with a "ImportError: No module named guiops.guiops" error, the guiops folder must be added to PYTHONPATH.
 
-    import sys; sys.path.append('../guiops')
-
-Be sure the following line precedes the "from guiops.guiops import GuiOps" line.
 
 #### Code review criteria 
 
