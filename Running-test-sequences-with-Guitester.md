@@ -1,7 +1,7 @@
 
 ### Configuring your environment
 
-'pip install selenium'
+'pip install selenium' or 'easy_install selenium'
 
 'export PYTHONPATH=$PYTHONPATH:guitester'
 
