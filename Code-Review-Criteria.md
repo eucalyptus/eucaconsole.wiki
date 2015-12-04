@@ -30,7 +30,10 @@ Documented here is the criteria for a pull request (PR) to pass a code review.  
 - All JS code *must* pass the JSHint lint checker.
 - JS code *should* adhere to the Google JS Style Guide (but with indentation set to 4 spaces as mentioned above) - https://google-styleguide.googlecode.com/svn/trunk/javascriptguide.xml
 - JS code *should* have Jasmine-based tests when possible.
+
+### Criteria for AngularJS
 - AngularJS code *should* follow the style guide at https://github.com/johnpapa/angular-styleguide (eases transition to Angular 2)
+- Only those methods and members that are explicitly bound to HTML should be stored on $scope.  The rest may be safely defined and used within the app or directive controller.
 
 ### Criteria for SCSS/CSS
 - Selectors *should* use classes rather than ids when possible for reuse.
