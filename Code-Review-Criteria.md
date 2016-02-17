@@ -15,7 +15,8 @@ Documented here is the criteria for a pull request (PR) to pass a code review.  
 - Unused variables and imports *must* be removed.
 - Stray comments and print statements *must* be removed.
 - Unit tests *must* be provided for new features and *should* be provided for bug fixes.
-- Python-based Selenium tests *should* be provided after GUI-1612 is implemented.
+- Python-based Selenium tests *should* be provided.
+- Bonus points for adhering to the style guide at https://github.com/amontalenti/elements-of-python-style for conventions not covered by PEP 8
 
 ### Criteria for HTML
 - HTML *must* be XHTML-compliant to avoid breaking i18n and potentially causing unexpected rendering problems in the browser.
