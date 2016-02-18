@@ -2,7 +2,7 @@ Documented here is the criteria for a pull request (PR) to pass a code review.  
 
 ### First things first
 - Features and bug fixes *must* be tested across Eucalyptus and AWS (unless the feature is Euca-only).
-- Features and bug fixes *should* be tested in the major browsers we support (IE 10+ and latest Chrome, Firefox and Safari), and the browsers/devices tested on *should* be listed in the PR's description or the Jira ticket.
+- Features and bug fixes *should* be tested in the major browsers we support (IE 11, Edge, and latest Chrome, Firefox and Safari), and the browsers/devices tested on *should* be listed in the PR's description or the Jira ticket.
 - Features and bug fixes *should* pass UX review prior to code review, unless an implementation code review is requested prior to UX review.
 - Features in a PR *should* be only relevant to a single ticket.  In a few cases, multiple related tickets *may* be combined in a single PR where appropriate (e.g. if a single fix spans multiple tickets), but unrelated tickets *must not* be combined.
 
