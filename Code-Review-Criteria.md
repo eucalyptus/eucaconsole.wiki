@@ -48,6 +48,7 @@ Documented here is the criteria for a pull request (PR) to pass a code review.  
 ### GitHub PR Formatting and Jira Workflow
 - The GitHub pull request *must* contain a descriptive title prefixed with the Jira ticket(s), and the description *must* contain a link to the Jira ticket.  See https://github.com/eucalyptus/eucaconsole/pull/1337 for an example.
 - The Jira ticket *must* include a link to the pull request, and the ticket *should* be assigned to the reviewer via the "Submit Patch" operation.
+- Unless the PR changes are fairly trivial, the pull request and Jira ticket should be passed to a second reviewer.  Code reviews of non-trivial pull requests should have at least two stamps of approval to merge.  As the term "non-trivial" is a bit vague here, when in doubt the reviewer should ask another developer if they want to also code review the PR.
 
 #### Essential Resources
 - HTML: https://developer.mozilla.org/en-US/docs/Web/HTML
