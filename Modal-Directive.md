@@ -1,4 +1,3 @@
-# Modal Directive
 The modal directive provides a reusable base for the creation of further modal dialogs.
 
 ## Usage
