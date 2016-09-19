@@ -1,0 +1,19 @@
+# Modal Directive
+The modal directive provides a reusable base for the creation of further modal dialogs.
+
+## Usage
+
+The modal directive must be applied as an attribute.  Any content within the modal element will be transcluded into the modal.
+
+```html
+<div modal="myModal">
+    <h2>My Modal's Header</h2>
+    <p>My modal content.</p>
+</div>
+```
+
+## Arguments
+
+|Param|Type|Details|
+|---|---|---|
+|modal|String|The name of the modal.  This must be unique across a page.|
