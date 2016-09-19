@@ -16,3 +16,13 @@ The modal directive must be applied as an attribute.  Any content within the mod
 |Param|Type|Details|
 |---|---|---|
 |modal|String|The name of the modal.  This must be unique across a page.|
+
+## Events
+
+The modal directive fires two events, one when opening and one when closing.  The `modal.open` and `modal.close` events are fired with the name of the modal as an argument.
+
+```javascript
+$scope.$on('modal:open', function (event, name) {
+    console.log('my modal name is ', name);
+});
+```
