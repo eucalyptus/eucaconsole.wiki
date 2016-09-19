@@ -19,7 +19,7 @@ The modal directive must be applied as an attribute.  Any content within the mod
 
 ## Events
 
-The modal directive fires two events, one when opening and one when closing.  The `modal.open` and `modal.close` events are fired with the name of the modal as an argument.
+The modal directive fires two events, one when opening and one when closing.  The `modal:open` and `modal:close` events are fired with the name of the modal as an argument.
 
 ```javascript
 $scope.$on('modal:open', function (event, name) {
