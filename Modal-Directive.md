@@ -5,7 +5,7 @@ The modal directive provides a reusable base for the creation of further modal d
 The modal directive must be applied as an attribute.  Any content within the modal element will be transcluded into the modal.
 
 ```html
-<a ng-href="openModal()">Open Modal</a>
+<a ng-click="openModal()">Open Modal</a>
 <div modal="myModal">
     <h2>My Modal's Header</h2>
     <p>My modal content.</p>
