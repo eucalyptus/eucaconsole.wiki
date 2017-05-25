@@ -3,7 +3,7 @@ Guitester is a testing framework for eucaconsole implemented with python seleniu
 
 ### Configuring your environment
 
-You will need selenium 2.50.1
+**You will need selenium 2.50.1**
 
 #### On Centos 6
 
